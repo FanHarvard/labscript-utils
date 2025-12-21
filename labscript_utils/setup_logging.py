@@ -42,8 +42,9 @@ def setup_logging(program_name, log_level=logging.DEBUG, terminal_level=logging.
     try:
         # sys.stdout is None when the process has no console, as under pythonw.exe.
         stdout_fileno = sys.stdout.fileno() if sys.stdout is not None else -1
-    except UnsupportedOperation:
-        # fileno() is not supported in Jupyter notebooks.
+    except (UnsupportedOperation, AttributeError):
+        # fileno() is not supported in Jupyter notebooks, and a replacement stream may
+        # not have it at all.
         stdout_fileno = None
     if stdout_fileno is not None and stdout_fileno < 0:
         # Prevent bug on windows where writing to stdout without a command
