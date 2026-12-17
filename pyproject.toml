@@ -6,6 +6,11 @@ build-backend = "setuptools.build_meta"
 version_scheme = "semver-pep440-release-branch"
 local_scheme = "no-local-version"
 
+# Only upstream release tags (v3.4.0, ...) carry versions; lab tags such as
+# py310-2026-12 would otherwise be read as version 12.
+[tool.setuptools_scm.scm.git]
+describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--match", "v[0-9]*"]
+
 [tool.setuptools]
 zip-safe = false
 include-package-data = true
